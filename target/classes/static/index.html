@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EBMS - Energy Bill Management system</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .card {
+            background: #f7f9fc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        .result {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .tariff {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+      <div class="container">
+          <h1>⚡ Energy Bill Management System</h1>
+          <div class="card">
+              <h3>📊 Bill Calculator</h3>
+              <input type="number" id="units" placeholder="Enter units consumed">
+              <button onclick="calculateBill()">Calculate Bill</button>
+              <div id="result" class="result"></div>
+          </div>
+
+          <div class="card">
+              <h3>💰 Tariff Information</h3>
+              <div class="tariff" id="tariffInfo">
+                  <p>📌 0-100 units: ₹3 per unit</p>
+                  <p>📌 101-300 units: ₹5 per unit</p>
+                  <p>📌 300+ units: ₹7 per unit</p>
+                  <p>⚠️ Late fee: 10% after due date</p>
+              </div>
+          </div>
+
+          <div class="card">
+              <h3>🔧 API Endpoints (Test with Postman)</h3>
+              <p>GET /api/bills/calculate?units=250</p>
+              <p>GET /api/bills/tariff</p>
+              <p>POST /api/users/register</p>
+              <p>POST /api/users/login</p>
+          </div>
+      </div>
+      <script>
+          async function calculateBill() {
+              let units = document.getElementById('units').value;
+              let response = await fetch(`http://localhost:8080/api/bills/calculate?units=${units}`);
+              let data = await response.json();
+
+              document.getElementById('result').innerHTML = `
+                <strong>📄 Bill Details:</strong><br>
+                Units: ${data.units}<br>
+                Amount: ₹${data.amount}<br>
+                Due Date: ${data.dueDate}<br>
+                Late Fee: ₹${data.lateFee}<br>
+                <strong>Total Payable: ₹${data.totalPayable}</strong>
+            `;
+          }
+      </script>
+</body>
+</html>
